@@ -8,6 +8,16 @@ Each released section records the provenance of its snapshot — the metadata re
 the generator commit and the Zig pin — because that is what a downstream consumer
 pins against.
 
+## [Unreleased]
+
+### Changed
+
+- The READMEs now document `zig fetch --save=win32 git+https://github.com/mtueih/zig-win32.git?ref=v0.1.0`
+  as the way to depend on this package. It resolves the release tag, pins it to the
+  exact commit in the URL, and writes the content hash automatically, so a
+  consumer no longer has to copy a hash by hand. The tarball form is still
+  documented and produces the same hash.
+
 ## 0.1.0 - 2026-12-21
 
 ### Changed

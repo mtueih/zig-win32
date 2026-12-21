@@ -21,7 +21,7 @@ high-level abstraction is added.
 | --- | --- |
 | Binding version | `0.1.0` |
 | win32metadata | `71.0.52-preview` (nupkg SHA-256 pinned in the manifest) |
-| Zig | `0.17.1` — required exactly; any other compiler is refused |
+| Zig | `>= 0.17.0` — the floor in `build.zig.zon`; the snapshot was generated and verified with `0.17.1`, recorded in the manifest as provenance |
 | Surface | 342 namespaces · 18,372 functions · 17,995 records · 7,987 COM interfaces · 89,309 constants |
 
 The full provenance triple — metadata release, generator commit, IR hashes and Zig
@@ -30,13 +30,36 @@ and diagnostics are in [`GENERATION_REPORT.txt`](GENERATION_REPORT.txt).
 
 ## Usage
 
-Depend on the package from your `build.zig.zon`:
+Add the package to your `build.zig.zon` with `zig fetch`. It resolves the
+release tag, pins it to the exact commit, and writes the hash for you:
+
+```console
+$ zig fetch --save=win32 git+https://github.com/mtueih/zig-win32.git?ref=v0.1.0
+```
+
+That leaves the dependency in your `build.zig.zon` as:
+
+```zig
+.dependencies = .{
+    .win32 = .{
+        .url = "git+https://github.com/mtueih/zig-win32.git?ref=v0.1.0#47188ff29deecca076205c6aedc581161124f8a2",
+        .hash = "win32-0.1.0-AQAAAC2FqQXc5F5PDgeJkdq3igcs9I6ltfB5ITV_8YGZ",
+    },
+},
+```
+
+The commit in the URL is what makes the tag immutable: a moved tag cannot
+change what you build, and the hash still pins the exact file contents. To
+move to a newer release, run `zig fetch --save=win32` again with the new tag.
+
+If you prefer to paste the dependency by hand, the tarball form works too and
+produces the same hash:
 
 ```zig
 .dependencies = .{
     .win32 = .{
         .url = "https://github.com/mtueih/zig-win32/archive/refs/tags/v0.1.0.tar.gz",
-        .hash = "...",
+        .hash = "win32-0.1.0-AQAAAC2FqQXc5F5PDgeJkdq3igcs9I6ltfB5ITV_8YGZ",
     },
 },
 ```
