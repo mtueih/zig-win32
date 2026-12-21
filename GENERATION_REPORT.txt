@@ -1,7 +1,9 @@
 # win32zig generation report
-# metadata version: 71.0.45-preview
+# metadata version: 71.0.52-preview
 # winmd assemblies: metadata/Windows.Win32.winmd metadata/Microsoft.Direct3D.D3D12.winmd
 # zig: 0.17.1
+# binding version: 0.1.0
+# generator commit: b5f99c7f4fbe56432830c0cecfa2a0dbd9697a4c
 
 namespaces = 342
 enums = 7837
@@ -11,12 +13,13 @@ delegates = 2992
 handles = 251
 aliases = 178
 functions = 18372
-constants = 89305
+constants = 89309
 arch_variant_types = 473
 skipped_top_level_types = 374
 collisions = 17
-warnings = 0
+warnings = 2
 attr_decode_failures = 0
+unresolved_named_types = 0
 
 collision: constant Windows.Win32.NetworkManagement.NetManagement::AE_SRVSTATUS renamed to AE_SRVSTATUS_CONST
 collision: constant Windows.Win32.NetworkManagement.NetManagement::AE_SESSLOGON renamed to AE_SESSLOGON_CONST
@@ -35,26 +38,3 @@ collision: constant Windows.Win32.NetworkManagement.NetManagement::AE_NETLOGON r
 collision: constant Windows.Win32.NetworkManagement.NetManagement::AE_NETLOGOFF renamed to AE_NETLOGOFF_CONST
 collision: constant Windows.Win32.NetworkManagement.NetManagement::AE_LOCKOUT renamed to AE_LOCKOUT_CONST
 collision: constant Windows.Win32.Networking.HttpServer::HTTP_VERSION renamed to HTTP_VERSION_CONST
-error: reference to non-emitted namespace Windows.System::DispatcherQueueController from Windows.Win32.System.WinRT
-error: reference to non-emitted namespace Windows.UI.Composition::ICompositionSurface from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::ICompositionSurface from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::CompositionGraphicsDevice from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::ICompositionSurface from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::ICompositionSurface from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::CompositionGraphicsDevice from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::CompositionTexture from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::CompositionTexture from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::CompositionCapabilities from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition::CompositionCapabilities from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition.Desktop::DesktopWindowTarget from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.UI.Composition.Desktop::DesktopWindowTarget from Windows.Win32.System.WinRT.Composition
-error: reference to non-emitted namespace Windows.Foundation::IPropertyValue from Windows.Win32.System.WinRT.Graphics.Direct2D
-error: reference to non-emitted namespace Windows.Graphics.Effects::IGraphicsEffectSource from Windows.Win32.System.WinRT.Graphics.Direct2D
-error: reference to non-emitted namespace Windows.Foundation::IPropertyValue from Windows.Win32.System.WinRT.Graphics.Direct2D
-error: reference to non-emitted namespace Windows.Graphics.Effects::IGraphicsEffectSource from Windows.Win32.System.WinRT.Graphics.Direct2D
-error: reference to non-emitted namespace Windows.Foundation.Collections::IPropertySet from Windows.Win32.System.WinRT.Metadata
-error: reference to non-emitted namespace Windows.Storage.Streams::IPropertySetSerializer from Windows.Win32.System.WinRT.Metadata
-warning: skipped constant TVI_ROOT: HTREEITEM
-warning: skipped constant TVI_FIRST: HTREEITEM
-warning: skipped constant TVI_LAST: HTREEITEM
-warning: skipped constant TVI_SORT: HTREEITEM

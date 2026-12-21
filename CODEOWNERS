@@ -1,0 +1,42 @@
+# Code owners for zig-win32.
+#
+# Paths are relative to the repository root. A trailing "/**" matches every
+# file below the directory, recursively.
+#
+# The generated tree under src/win32/ is mechanical output from
+# zig-win32-generator and must not be hand-edited; ownership here assigns
+# review responsibility for the distribution files that wrap it, not for the
+# bindings themselves.
+#
+# Note: this file only assigns review responsibility. Branch protection, the
+# required "verify" check, and human approval are configured by a repository
+# administrator outside of this file.
+
+# The generated bindings tree: reviewed, but changes belong in the generator.
+/src/win32/**        @mtueih
+/src/root.zig        @mtueih
+
+# Hand-written runtime helpers and the macro vocabulary.
+/src/zig.zig         @mtueih
+/src/macros.zig      @mtueih
+
+# Packaging, provenance, and build.
+/build.zig              @mtueih
+/build.zig.zon         @mtueih
+/win32-manifest.json   @mtueih
+/GENERATION_REPORT.txt @mtueih
+
+# Distribution-owned documentation and repository files.
+/README.md                    @mtueih
+/README.zh-CN.md              @mtueih
+/CHANGELOG.md                  @mtueih
+/CONTRIBUTING.md               @mtueih
+/SECURITY.md                   @mtueih
+/THIRD-PARTY-NOTICES.md         @mtueih
+/LICENSE                      @mtueih
+/docs/**                     @mtueih
+/examples/**                 @mtueih
+/.github/**                  @mtueih
+/.editorconfig               @mtueih
+/.gitattributes               @mtueih
+/.gitignore                  @mtueih

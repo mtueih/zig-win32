@@ -1,0 +1,10 @@
+{
+  "bindingVersion": "0.1.0",
+  "metadataVersion": "71.0.52-preview",
+  "zigVersion": "0.17.1",
+  "nupkgSha256": "1f1ea98e975ae864619267f4fd8e82b29e58f2658f1057b986a92af2355d1bb6",
+  "irSchemaVersion": 2,
+  "generatorCommit": "b5f99c7f4fbe56432830c0cecfa2a0dbd9697a4c",
+  "irManifestSha256": "ebda173621ba7f755c4133e7c32a189456e9499f512a0af0637cb7df89869525",
+  "irRecordsSha256": "95749a881019378dbffa482ced0905b1200cba1030c4e5ba64719399951f2b25"
+}

@@ -1,0 +1,40 @@
+# Editor configuration for zig-win32.
+# https://editorconfig.org
+#
+# The generated tree under src/win32/ is mechanical output from
+# zig-win32-generator and must not be hand-edited; the settings here
+# enforce the conventions the package's own tooling assumes.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Zig source is formatted by `zig fmt` with 4-space indentation.
+[*.{zig,zig.zon,zon}]
+indent_size = 4
+
+# JSON uses 2-space indentation.
+[*.json]
+indent_size = 2
+
+# YAML (CI workflows) uses 2-space indentation.
+[*.{yml,yaml}]
+indent_size = 2
+
+# Markdown: trailing whitespace is meaningful (line breaks), so do not
+# trim it.
+[*.md]
+trim_trailing_whitespace = false
+
+# The generated tree and the manifest are machine-written; leave them
+# alone rather than let an editor reflow or re-indent them.
+[src/win32/**,src/root.zig,win32-manifest.json]
+insert_final_newline = unset
+trim_trailing_whitespace = false
+indent_style = unset

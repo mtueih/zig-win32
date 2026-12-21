@@ -1,0 +1,6 @@
+name: issue template config
+blank_issues_enabled: false
+contact_links:
+  - name: Generator problems
+    url: https://github.com/mtueih/zig-win32-generator
+    about: Issues in the generator itself, in its layout model, or in regeneration behaviour belong there, not here.

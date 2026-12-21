@@ -1,3 +1,18 @@
+# Zig build and cache artifacts.
 .zig-cache/
 zig-out/
+
+# Windows build products that can appear outside zig-out/ when a custom
+# --prefix or a consumer project builds against the package.
+*.exe
+*.dll
+*.lib
+*.obj
+*.ilk
+*.exp
 *.pdb
+*.idb
+*.res
+
+# Local tooling caches.
+.cache/
