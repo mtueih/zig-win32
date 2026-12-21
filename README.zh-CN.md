@@ -19,7 +19,7 @@ Windows Win32 API 的 Zig 绑定。
 | --- | --- |
 | 绑定版本 | `0.1.0` |
 | win32metadata | `71.0.52-preview`（nupkg 的 SHA-256 记录在 manifest 中） |
-| Zig | `0.17.1` — 精确匹配；其他版本一律拒绝 |
+| Zig | `>= 0.17.0` — 即 `build.zig.zon` 中的下限；快照由 `0.17.1` 生成并验证，作为来源信息记录在 manifest 中 |
 | 覆盖面 | 342 个命名空间 · 18,372 个函数 · 17,995 个结构 · 7,987 个 COM 接口 · 89,309 个常量 |
 
 完整的来源三元组——metadata 版本、生成器 commit、IR 哈希与 Zig 锁定——记录在
@@ -28,13 +28,35 @@ Windows Win32 API 的 Zig 绑定。
 
 ## 使用
 
-在你的 `build.zig.zon` 中声明依赖：
+用 `zig fetch` 把包加入你的 `build.zig.zon`：它会解析发布 tag、把它固定到具体
+commit，并自动写入哈希，无需手写：
+
+```console
+$ zig fetch --save=win32 git+https://github.com/mtueih/zig-win32.git?ref=v0.1.0
+```
+
+依赖项在 `build.zig.zon` 中会变成：
+
+```zig
+.dependencies = .{
+    .win32 = .{
+        .url = "git+https://github.com/mtueih/zig-win32.git?ref=v0.1.0#47188ff29deecca076205c6aedc581161124f8a2",
+        .hash = "win32-0.1.0-AQAAAC2FqQXc5F5PDgeJkdq3igcs9I6ltfB5ITV_8YGZ",
+    },
+},
+```
+
+URL 里的 commit 让 tag 变得不可变：即使 tag 被移动，你构建到的内容也不会变，
+而哈希仍然锁定确切的文件内容。升级到新版本时，用新 tag 再跑一次
+`zig fetch --save=win32` 即可。
+
+如果更愿意手工粘贴依赖，tarball 形式同样可用，且得到相同的哈希：
 
 ```zig
 .dependencies = .{
     .win32 = .{
         .url = "https://github.com/mtueih/zig-win32/archive/refs/tags/v0.1.0.tar.gz",
-        .hash = "...",
+        .hash = "win32-0.1.0-AQAAAC2FqQXc5F5PDgeJkdq3igcs9I6ltfB5ITV_8YGZ",
     },
 },
 ```
